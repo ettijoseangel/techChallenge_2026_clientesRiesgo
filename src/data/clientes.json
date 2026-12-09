@@ -1,0 +1,100 @@
+[
+  {
+    "id": "CLI-001",
+    "nombre": "Manufacturas del Bajío S.A.",
+    "sector": "Automotriz / Industrial",
+    "valor_anual_usd": 420000,
+    "dias_vencimiento_contrato": 80,
+    "puntualidad_anterior": 96.0,
+    "puntualidad_actual": 91.0,
+    "nps_anterior": 8,
+    "nps_actual": 6,
+    "quejas_abiertas": 3,
+    "dias_queja_mas_antigua": 9,
+    "detalle_quejas": [
+      "Retrasos recurrentes en ventana de descarga turno matutino en planta Silao.",
+      "Falta de confirmación anticipada de cambio de operador en ruta dedicada.",
+      "Discrepancia en folio de evidencia de entrega (POD) de la semana pasada."
+    ]
+  },
+  {
+    "id": "CLI-002",
+    "nombre": "Alimentos Procesados del Norte",
+    "sector": "Consumo Masivo",
+    "valor_anual_usd": 680000,
+    "dias_vencimiento_contrato": 45,
+    "puntualidad_anterior": 98.5,
+    "puntualidad_actual": 93.0,
+    "nps_anterior": 9,
+    "nps_actual": 8,
+    "quejas_abiertas": 1,
+    "dias_queja_mas_antigua": 4,
+    "detalle_quejas": [
+      "Dos unidades llegaron fuera de temperatura objetivo en ruta Monterrey-Saltillo."
+    ]
+  },
+  {
+    "id": "CLI-003",
+    "nombre": "Aceros y Perfiles Queretaro",
+    "sector": "Siderúrgico",
+    "valor_anual_usd": 310000,
+    "dias_vencimiento_contrato": 210,
+    "puntualidad_anterior": 97.0,
+    "puntualidad_actual": 97.5,
+    "nps_anterior": 9,
+    "nps_actual": 9,
+    "quejas_abiertas": 0,
+    "dias_queja_mas_antigua": 0,
+    "detalle_quejas": []
+  },
+  {
+    "id": "CLI-004",
+    "nombre": "Química Industrial del Golfo",
+    "sector": "Químico",
+    "valor_anual_usd": 540000,
+    "dias_vencimiento_contrato": 115,
+    "puntualidad_anterior": 95.0,
+    "puntualidad_actual": 89.5,
+    "nps_anterior": 7,
+    "nps_actual": 5,
+    "quejas_abiertas": 4,
+    "dias_queja_mas_antigua": 12,
+    "detalle_quejas": [
+      "Incumplimiento de protocolos de equipo de protección en patio de maniobras.",
+      "Cancelación de unidad sin aviso con 2 horas de anticipación.",
+      "Facturación con tarifas desactualizadas en dos embarques.",
+      "Demora en atención de ejecutivo asignado."
+    ]
+  },
+  {
+    "id": "CLI-005",
+    "nombre": "Electrónica Frontera Tech",
+    "sector": "Manufactura Electrónica",
+    "valor_anual_usd": 890000,
+    "dias_vencimiento_contrato": 25,
+    "puntualidad_anterior": 99.0,
+    "puntualidad_actual": 98.2,
+    "nps_anterior": 9,
+    "nps_actual": 7,
+    "quejas_abiertas": 2,
+    "dias_queja_mas_antigua": 6,
+    "detalle_quejas": [
+      "Cliente solicita tarifas más competitivas antes de firmar renovación anual.",
+      "Piden visibilidad GPS en tiempo real integrada a su ERP."
+    ]
+  },
+  {
+    "id": "CLI-006",
+    "nombre": "Distribuidora Farmacéutica Centro",
+    "sector": "Salud / Farma",
+    "valor_anual_usd": 475000,
+    "dias_vencimiento_contrato": 160,
+    "puntualidad_anterior": 98.0,
+    "puntualidad_actual": 97.8,
+    "nps_anterior": 8,
+    "nps_actual": 8,
+    "quejas_abiertas": 0,
+    "dias_queja_mas_antigua": 0,
+    "detalle_quejas": []
+  }
+]
