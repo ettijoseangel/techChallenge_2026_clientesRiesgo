@@ -1,22 +1,61 @@
-# React + Vite
+# Radar de Retención Logística — Eje 2: Clientes en Riesgo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema web interactivo de arquitectura híbrida (motor determinista de *scoring* + agente de Inteligencia Artificial bajo demanda) diseñado para detectar señales tempranas de fuga en cuentas B2B logísticas, priorizar por impacto financiero y generar planes de contención accionables.
 
-Currently, two official plugins are available:
+## 1. Problema que resuelve
+En operaciones de transporte y logística B2B, la pérdida de cuentas suele detectarse demasiado tarde, cuando el deterioro operativo ya es irreversible o el cliente decidió no renovar. Este sistema cruza indicadores cuantitativos (puntualidad, vencimiento de contrato, quejas, NPS y volumen) con el detalle cualitativo de las incidencias para priorizar cuentas según el **Ingreso Anual en Riesgo** y actuar antes del cierre de renovación.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 2. ¿Para quién es?
+* **Key Account Managers (KAM) y Dirección Comercial:** Para focalizar esfuerzos en cuentas con alta exposición financiera y contratos próximos a vencer.
+* **Gerencia de Operaciones y Servicio al Cliente:** Para identificar causas raíz (caídas de SLA y quejas abiertas) y ejecutar acciones correctivas con plazos definidos.
 
-## React Compiler
+## 3. Cómo funciona (Arquitectura Híbrida)
+La aplicación divide la responsabilidad en dos capas para garantizar trazabilidad matemática y evitar consumo innecesario de tokens:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Capa 1 — Motor de Scoring Determinista (`src/utils/scoring.js` y respaldo en `src/services/retentionAgent.jsx`):**
+   * Calcula un índice de riesgo auditado de **0 a 100** ponderando 5 señales: puntualidad/SLA (25%), proximidad de vencimiento de contrato (25%), quejas abiertas y antigüedad (25%), caída de NPS (15%) y caída de volumen operativo (10%).
+   * Clasifica cada cuenta en **Bajo**, **Medio**, **Alto** o **Crítico**, calcula el dinero en riesgo (`valor_anual_usd * scoreTotal / 100`) y genera al instante un plan operativo base.
+2. **Capa 2 — Agente de Retención con IA (`@google/genai` · `gemini-3.5-flash-lite`):**
+   * Se ejecuta **bajo demanda** al presionar *"Analizar con IA"* para evitar llamadas en cascada al mover controles del simulador.
+   * Utiliza salida JSON estructurada (`responseMimeType: "application/json"`) y caché de promesas en memoria para interpretar las quejas en texto libre, detectar la señal dominante, asignar acciones con responsable y plazo, señalar datos faltantes sugeridos y redactar un borrador de contacto ejecutivo (omitido automáticamente en cuentas de Riesgo Bajo).
 
-## Expanding the ESLint configuration
+### Stack Tecnológico
+* **Frontend:** React 19, Vite, Tailwind CSS v4
+* **Visualización e Iconografía:** Recharts, Lucide React
+* **Inteligencia Artificial:** Google GenAI SDK (`@google/genai` con `gemini-3.5-flash-lite`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 4. Cómo probarla
+1. Clona el repositorio e instala las dependencias:
+   ```bash
+   npm install
+2. Crea un archivo `.env` en la raíz del proyecto basado en `.env.example` y agrega tu clave de **Google AI Studio**:
+    ```
+    VITE_GEMINI_API_KEY=tu_api_key_aqui
+Nota** Si se omite la clave o falla la red, la aplicación opera completamente mediante el motor determinista local.
+3. Inicia el servidor de desarrollo:
+    ```
+    npm run dev
+4. Flujo de prueba sugerido:
+    * Revisa los KPIs globales y filtra la cartera por nivel de riesgo.
+    * Selecciona Manufacturas del Bajío S.A. (caso base del reto) y haz clic en "Analizar con IA" para observar el diagnóstico enriquecido.
+    * Usa el Simulador What-If para modificar métricas o agregar una queja nueva en vivo y vuelve a ejecutar el análisis con IA.
+
+## 5. Impacto esperado
+
+* **Reducción drástica en tiempos de reacción operativa:** Permite pasar de revisiones mensuales reactivas a alertas tempranas con planes de contención ejecutables en **24 a 48 horas** para cuentas en nivel Crítico o Alto.
+* **Priorización enfocada en protección de ingresos:** Al ordenar la cartera por **Ingreso Anual en Riesgo** (`valor_anual_usd × puntaje / 100`) y no solo por número de quejas, los equipos comerciales protegen primero los contratos de mayor impacto financiero antes de su ventana de renovación.
+* **Alineación entre áreas sin ambigüedad:** Elimina recomendaciones genéricas al asignar un único responsable por acción (`Gerente de Operaciones`, `KAM`, `Soporte y Facturación` o `Dirección Comercial`), un plazo numérico en días y un entregable verificable.
+* **Eficiencia de costos y disponibilidad operativa:** La arquitectura bajo demanda garantiza **cero consumo de tokens** durante la exploración de cartera y simulación *What-If*, reservando la inferencia de Gemini 3.5 Flash-Lite únicamente para los escenarios que el usuario decide auditar, con respaldo local inmediato en caso de interrupciones de red.
+
+## 6. Limitaciones actuales
+
+* **Pesos de riesgo heurísticos (no entrenados con historial real):** Las ponderaciones del motor de *scoring* (25% puntualidad, 25% vencimiento, 25% quejas, 15% NPS, 10% volumen) son reglas de negocio explícitas calibradas para el reto; en un entorno productivo deberían recalibrarse mediante modelos estadísticos o de *machine learning* entrenados con datos históricos reales de cancelación (*churn*).
+* **Datos sintéticos sin integración en vivo a ERP/CRM:** La cartera actual (`src/data/clientes.json`) utiliza registros simulados. Para operar en producción se requeriría conectar mediante APIs o *webhooks* los sistemas de telemetría/TMS (puntualidad real), CRM (fechas de contrato) y mesas de ayuda (tickets abiertos).
+* **Persistencia efímera en memoria:** Tanto las modificaciones realizadas en el *Simulador What-If* como la caché de diagnósticos de IA viven en el estado del navegador y se reinician al recargar la página; una versión productiva incorporaría almacenamiento en base de datos para guardar historial de auditorías y seguimiento de acuerdos.
+* **Exposición de clave API en cliente:** Al tratarse de un prototipo *frontend-only* desplegado en cliente, la llave `VITE_GEMINI_API_KEY` viaja en las peticiones del navegador; antes de pasar a producción se debe mover la llamada al SDK de Google a un *backend* o función *serverless* que actúe como *proxy* seguro.
 
 
-## Arquitectura del Proyecto
+## 7. Arquitectura del Proyecto
 
 ```
 proyecto/
