@@ -1,5 +1,7 @@
 # Radar de Retención Logística — Eje 2: Clientes en Riesgo
 
+> 👨🏻‍💻 Desarrollado por Zavaleta Ruíz José Ángel
+
 Sistema web interactivo de arquitectura híbrida (motor determinista de *scoring* + agente de Inteligencia Artificial bajo demanda) diseñado para detectar señales tempranas de fuga en cuentas B2B logísticas, priorizar por impacto financiero y generar planes de contención accionables.
 
 ## 1. Problema que resuelve
@@ -40,12 +42,22 @@ Nota** Si se omite la clave o falla la red, la aplicación opera completamente m
     ```
     npm run dev
     ```
-    
+
 4. Flujo de prueba sugerido:
     * Revisa los KPIs globales y filtra la cartera por nivel de riesgo.
     * Selecciona Manufacturas del Bajío S.A. (caso base del reto) y haz clic en "Analizar con IA" para observar el diagnóstico enriquecido.
     * Usa el Simulador What-If para modificar métricas o agregar una queja nueva en vivo y vuelve a ejecutar el análisis con IA.
 
+### Vista previa de la aplicación
+
+### Panel general y priorización por ingreso en riesgo
+![Panel General y KPIs](./docs/screenshots/screenshot_1.png)
+
+### Motor de Scoring Determinista
+![Motor de Scoring](./docs/screenshots/screenshot_2.png)
+
+### Diagnóstico con Agente IA y plan preventivo accionable
+![Diagnóstico con IA](./docs/screenshots/screenshot_3.png)
 ## 5. Impacto esperado
 
 * **Reducción drástica en tiempos de reacción operativa:** Permite pasar de revisiones mensuales reactivas a alertas tempranas con planes de contención ejecutables en **24 a 48 horas** para cuentas en nivel Crítico o Alto.
