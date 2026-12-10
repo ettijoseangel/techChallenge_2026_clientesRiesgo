@@ -28,13 +28,19 @@ La aplicación divide la responsabilidad en dos capas para garantizar trazabilid
 1. Clona el repositorio e instala las dependencias:
    ```bash
    npm install
+   ```
+
 2. Crea un archivo `.env` en la raíz del proyecto basado en `.env.example` y agrega tu clave de **Google AI Studio**:
     ```
     VITE_GEMINI_API_KEY=tu_api_key_aqui
+    ```
 Nota** Si se omite la clave o falla la red, la aplicación opera completamente mediante el motor determinista local.
+
 3. Inicia el servidor de desarrollo:
     ```
     npm run dev
+    ```
+    
 4. Flujo de prueba sugerido:
     * Revisa los KPIs globales y filtra la cartera por nivel de riesgo.
     * Selecciona Manufacturas del Bajío S.A. (caso base del reto) y haz clic en "Analizar con IA" para observar el diagnóstico enriquecido.
